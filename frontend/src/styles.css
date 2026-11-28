@@ -403,3 +403,53 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* Actions des animaux */
+.animal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.animal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.animal-btn-edit {
+  color: #214a36;
+  background: #eaf3e9;
+  border-color: #d5e7d4;
+}
+
+.animal-btn-edit:hover {
+  background: #d7edbd;
+  transform: translateY(-1px);
+}
+
+.animal-btn-delete {
+  color: #b42318;
+  background: #fff0ee;
+  border-color: #f5d2ce;
+}
+
+.animal-btn-delete:hover {
+  background: #fee2df;
+  transform: translateY(-1px);
+}
+
+.animal-btn:active {
+  transform: scale(0.97);
+}
+

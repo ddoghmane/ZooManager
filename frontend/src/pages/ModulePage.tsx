@@ -1,5 +1,7 @@
+
 import { useParams } from "react-router-dom";
 import { Construction } from "lucide-react";
+import AnimauxPage from "./AnimauxPage";
 
 const moduleInfo: Record<string, { title: string; description: string }> = {
   animaux: {
@@ -44,6 +46,10 @@ export default function ModulePage() {
     return <h2>Module introuvable</h2>;
   }
 
+  if (module === "animaux") {
+    return <AnimauxPage />;
+  }
+
   return (
     <div className="module-page">
       <div className="module-placeholder">
@@ -55,3 +61,4 @@ export default function ModulePage() {
     </div>
   );
 }
+

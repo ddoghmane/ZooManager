@@ -1,7 +1,17 @@
+
 import api from "./api";
 import type { Animal } from "../types/animal";
 
-type NouvelAnimal = Omit<Animal, "id_animal" | "nom_commun" | "nom_scientifique">;
+export interface NouvelAnimal {
+  nom: string;
+  sexe?: string | null;
+  date_de_naissance?: string | null;
+  date_arrivee?: string | null;
+  origine?: string | null;
+  statut: string;
+  description_individuelle?: string | null;
+  id_espece: number;
+}
 
 export async function getAnimaux(): Promise<Animal[]> {
   const response = await api.get<{ data: Animal[] }>("/animaux");
@@ -19,3 +29,4 @@ export async function updateAnimal(id: number, animal: NouvelAnimal) {
 export async function deleteAnimal(id: number) {
   return api.delete(`/animaux/${id}`);
 }
+
