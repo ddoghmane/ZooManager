@@ -93,3 +93,46 @@ export async function deleteEspece(
 
   return result.affectedRows > 0;
 }
+export interface EspecePublique extends RowDataPacket {
+  id_espece: number;
+  nom_commun: string;
+  nom_scientifique: string;
+  famille: string | null;
+  statut_conservation: string | null;
+  description_espece: string | null;
+  alimentation: string | null;
+  habitat_naturel: string | null;
+  repartition_geographique: string | null;
+  description_physique: string | null;
+  comportement: string | null;
+  reproduction: string | null;
+  menaces: string | null;
+  anecdotes: string | null;
+}
+
+export async function getEspecesPubliques(): Promise<EspecePublique[]> {
+  const [rows] = await database.query<EspecePublique[]>(
+    `SELECT
+      e.id_espece,
+      e.nom_commun,
+      e.nom_scientifique,
+      e.famille,
+      e.statut_conservation,
+      e.description_espece,
+      f.alimentation,
+      f.habitat_naturel,
+      f.repartition_geographique,
+      f.description_physique,
+      f.comportement,
+      f.reproduction,
+      f.menaces,
+      f.anecdotes
+    FROM espece e
+    INNER JOIN fiche_pedagogique_espece f
+      ON e.id_espece = f.id_espece
+    WHERE f.statut_public = 'publie'
+    ORDER BY e.nom_commun ASC`
+  );
+
+  return rows;
+}
