@@ -25,3 +25,6 @@ npm-debug.log*
 .idea/
 backups/*.sql
 *.tsbuildinfo
+
+# Sauvegardes locales de la base de données
+sauvegardes/*.sql

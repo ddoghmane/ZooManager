@@ -10,6 +10,7 @@ export interface NouvelAnimal {
   origine?: string | null;
   statut: string;
   description_individuelle?: string | null;
+  visible_visiteurs?: number;
   id_espece: number;
 }
 

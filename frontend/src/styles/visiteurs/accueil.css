@@ -1,0 +1,270 @@
+/* =========================================
+   ACCUEIL VISITEURS — ZOOMANAGER
+========================================= */
+
+.visiteurs-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 680px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(10, 30, 21, .88), rgba(10, 30, 21, .25)),
+    url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2000&q=85")
+    center 48% / cover no-repeat;
+  color: white;
+}
+
+.visiteurs-hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 100px 0;
+}
+
+.visiteurs-hero-label {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #e2c98e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.visiteurs-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.visiteurs-hero h1 em {
+  color: #d7c18e;
+  font-weight: 400;
+}
+
+.visiteurs-hero-text {
+  max-width: 570px;
+  margin: 28px 0 35px;
+  color: rgba(255,255,255,.86);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.visiteurs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.visiteurs-hero .visiteurs-button {
+  border-color: #d7c18e;
+  background: #d7c18e;
+  color: #173c2e;
+}
+
+.visiteurs-hero .visiteurs-button:hover {
+  background: #ead9ac;
+}
+
+.visiteurs-hero .visiteurs-button-outline {
+  border-color: rgba(255,255,255,.8);
+  background: transparent;
+  color: white;
+}
+
+.visiteurs-hero .visiteurs-button-outline:hover {
+  background: white;
+  color: #173c2e;
+}
+
+/* INTRODUCTION */
+
+.visiteurs-intro {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.visiteurs-intro .visiteurs-description {
+  margin: 0 auto;
+}
+
+.visiteurs-intro-symbol {
+  margin-bottom: 22px;
+  color: #a38a55;
+  font-size: 28px;
+}
+
+/* UNIVERS */
+
+.visiteurs-univers {
+  padding: 85px 0 100px;
+  background: #eef0e8;
+}
+
+.visiteurs-univers-heading {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.visiteurs-univers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.visiteurs-univers-card {
+  position: relative;
+  min-height: 350px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #173c2e;
+  color: white;
+}
+
+.visiteurs-univers-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.visiteurs-univers-card:hover img {
+  transform: scale(1.06);
+}
+
+.visiteurs-univers-card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgba(10,30,21,.85));
+  content: "";
+}
+
+.visiteurs-univers-card-content {
+  position: absolute;
+  z-index: 1;
+  right: 25px;
+  bottom: 25px;
+  left: 25px;
+}
+
+.visiteurs-univers-card h3 {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.visiteurs-univers-card p {
+  margin: 0;
+  color: rgba(255,255,255,.85);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* PHILOSOPHIE */
+
+.visiteurs-philosophie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+  background: #173c2e;
+  color: white;
+}
+
+.visiteurs-philosophie-image {
+  min-height: 420px;
+  background:
+    url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1100&q=85")
+    center / cover no-repeat;
+}
+
+.visiteurs-philosophie-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 70px clamp(30px, 7vw, 100px);
+}
+
+.visiteurs-philosophie-content .visiteurs-eyebrow {
+  color: #d7c18e;
+}
+
+.visiteurs-philosophie-content h2 {
+  margin: 0 0 22px;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.visiteurs-philosophie-content p {
+  color: rgba(255,255,255,.78);
+  line-height: 1.9;
+}
+
+/* BANDEAU FINAL */
+
+.visiteurs-cta {
+  padding: 90px 24px;
+  background: #e6e5d9;
+  text-align: center;
+}
+
+.visiteurs-cta h2 {
+  max-width: 750px;
+  margin: 0 auto 20px;
+  color: #173c2e;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+}
+
+.visiteurs-cta p {
+  margin: 0 auto 30px;
+  color: #68756b;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .visiteurs-univers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .visiteurs-philosophie {
+    grid-template-columns: 1fr;
+  }
+
+  .visiteurs-philosophie-image {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .visiteurs-hero {
+    min-height: 600px;
+  }
+
+  .visiteurs-hero-content {
+    width: calc(100% - 36px);
+  }
+
+  .visiteurs-univers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visiteurs-univers-card,
+  .visiteurs-univers-card img {
+    min-height: 300px;
+    height: 300px;
+  }
+
+  .visiteurs-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

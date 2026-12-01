@@ -1,3 +1,4 @@
+
 export interface Animal {
   id_animal: number;
   nom: string;
@@ -7,7 +8,9 @@ export interface Animal {
   origine: string | null;
   statut: string;
   description_individuelle: string | null;
+  visible_visiteurs: number;
   id_espece: number;
   nom_commun: string;
   nom_scientifique: string;
 }
+

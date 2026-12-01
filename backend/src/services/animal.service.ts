@@ -1,3 +1,4 @@
+
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import database from "../config/database";
 
@@ -10,6 +11,7 @@ export interface Animal extends RowDataPacket {
   origine: string | null;
   statut: string;
   description_individuelle: string | null;
+  visible_visiteurs: number;
   id_espece: number;
   nom_commun: string;
   nom_scientifique: string;
@@ -23,10 +25,10 @@ export interface NouvelAnimal {
   origine?: string | null;
   statut: string;
   description_individuelle?: string | null;
+  visible_visiteurs?: number;
   id_espece: number;
 }
 
-// GET : récupérer tous les animaux
 export async function getAllAnimaux(): Promise<Animal[]> {
   const [rows] = await database.query<Animal[]>(
     `SELECT
@@ -38,6 +40,7 @@ export async function getAllAnimaux(): Promise<Animal[]> {
       a.origine,
       a.statut,
       a.description_individuelle,
+      a.visible_visiteurs,
       a.id_espece,
       e.nom_commun,
       e.nom_scientifique
@@ -49,7 +52,6 @@ export async function getAllAnimaux(): Promise<Animal[]> {
   return rows;
 }
 
-// POST : créer un animal
 export async function createAnimal(
   animal: NouvelAnimal
 ): Promise<number> {
@@ -62,8 +64,9 @@ export async function createAnimal(
       origine,
       statut,
       description_individuelle,
+      visible_visiteurs,
       id_espece
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       animal.nom,
       animal.sexe ?? null,
@@ -72,6 +75,7 @@ export async function createAnimal(
       animal.origine ?? null,
       animal.statut,
       animal.description_individuelle ?? null,
+      animal.visible_visiteurs ?? 0,
       animal.id_espece,
     ]
   );
@@ -79,7 +83,6 @@ export async function createAnimal(
   return result.insertId;
 }
 
-// PUT : modifier un animal
 export async function updateAnimal(
   id: number,
   animal: NouvelAnimal
@@ -94,6 +97,7 @@ export async function updateAnimal(
        origine = ?,
        statut = ?,
        description_individuelle = ?,
+       visible_visiteurs = ?,
        id_espece = ?
      WHERE id_animal = ?`,
     [
@@ -104,6 +108,7 @@ export async function updateAnimal(
       animal.origine ?? null,
       animal.statut,
       animal.description_individuelle ?? null,
+      animal.visible_visiteurs ?? 0,
       animal.id_espece,
       id,
     ]
@@ -112,10 +117,7 @@ export async function updateAnimal(
   return result.affectedRows > 0;
 }
 
-// DELETE : supprimer un animal
-export async function deleteAnimal(
-  id: number
-): Promise<boolean> {
+export async function deleteAnimal(id: number): Promise<boolean> {
   const [result] = await database.execute<ResultSetHeader>(
     "DELETE FROM animal WHERE id_animal = ?",
     [id]
@@ -123,3 +125,4 @@ export async function deleteAnimal(
 
   return result.affectedRows > 0;
 }
+

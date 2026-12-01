@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 
 import database from "./config/database";
-
+import authRoutes from "./routes/auth.routes";
 import comportementRoutes from "./routes/comportement.routes";
 import especeRoutes from "./routes/espece.routes";
 import especePublicRoutes from "./routes/espece-public.routes";
@@ -70,7 +70,11 @@ app.use("/api/facteurs", facteurEnvironnementalRoutes);
 app.use("/api/mesures", mesureEnvironnementaleRoutes);
 app.use("/api/affectations", affectationHabitatRoutes);
 app.use("/api/habitats", habitatRoutes);
+// ==========================================
+// ROUTES AUTHENTIFICATION
+// ==========================================
 
+app.use("/api/auth", authRoutes);
 // ==========================================
 // ROUTES PUBLIQUES - GUIDE PEDAGOGIQUE VISITEURS
 // ==========================================

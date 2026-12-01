@@ -1,4 +1,6 @@
+
 import { Router } from "express";
+
 import {
   getMesures,
   postMesure,
@@ -6,11 +8,22 @@ import {
   deleteMesureController,
 } from "../controllers/mesure-environnementale.controller";
 
+import {
+  authentifier,
+  autoriserRoles,
+} from "../middleware/auth.middleware";
+
 const router = Router();
+
+// Connexion obligatoire.
+router.use(authentifier);
 
 router.get("/", getMesures);
 router.post("/", postMesure);
 router.put("/:id", putMesure);
-router.delete("/:id", deleteMesureController);
+
+// Suppression réservée à l'administrateur.
+router.delete("/:id", autoriserRoles("admin"), deleteMesureController);
 
 export default router;
+

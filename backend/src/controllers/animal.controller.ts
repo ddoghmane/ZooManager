@@ -1,4 +1,6 @@
+
 import type { Request, Response } from "express";
+
 import {
   createAnimal,
   deleteAnimal,
@@ -8,6 +10,7 @@ import {
 } from "../services/animal.service";
 
 // GET : récupérer tous les animaux
+
 export async function getAnimaux(
   _req: Request,
   res: Response
@@ -31,6 +34,7 @@ export async function getAnimaux(
 }
 
 // POST : créer un animal
+
 export async function postAnimal(
   req: Request,
   res: Response
@@ -44,6 +48,7 @@ export async function postAnimal(
       origine,
       statut,
       description_individuelle,
+      visible_visiteurs,
       id_espece,
     } = req.body;
 
@@ -53,11 +58,16 @@ export async function postAnimal(
       typeof statut !== "string" ||
       !statut.trim() ||
       !Number.isInteger(Number(id_espece)) ||
-      Number(id_espece) <= 0
+      Number(id_espece) <= 0 ||
+      (visible_visiteurs !== undefined &&
+        visible_visiteurs !== 0 &&
+        visible_visiteurs !== 1 &&
+        visible_visiteurs !== false &&
+        visible_visiteurs !== true)
     ) {
       res.status(400).json({
         success: false,
-        message: "Le nom, le statut et un id_espece valide sont obligatoires.",
+        message: "Informations de l'animal invalides.",
       });
       return;
     }
@@ -70,6 +80,7 @@ export async function postAnimal(
       origine: origine ?? null,
       statut: statut.trim(),
       description_individuelle: description_individuelle ?? null,
+      visible_visiteurs: visible_visiteurs === true || visible_visiteurs === 1 ? 1 : 0,
       id_espece: Number(id_espece),
     };
 
@@ -91,6 +102,7 @@ export async function postAnimal(
 }
 
 // PUT : modifier un animal
+
 export async function putAnimal(
   req: Request,
   res: Response
@@ -114,6 +126,7 @@ export async function putAnimal(
       origine,
       statut,
       description_individuelle,
+      visible_visiteurs,
       id_espece,
     } = req.body;
 
@@ -123,11 +136,16 @@ export async function putAnimal(
       typeof statut !== "string" ||
       !statut.trim() ||
       !Number.isInteger(Number(id_espece)) ||
-      Number(id_espece) <= 0
+      Number(id_espece) <= 0 ||
+      (visible_visiteurs !== undefined &&
+        visible_visiteurs !== 0 &&
+        visible_visiteurs !== 1 &&
+        visible_visiteurs !== false &&
+        visible_visiteurs !== true)
     ) {
       res.status(400).json({
         success: false,
-        message: "Le nom, le statut et un id_espece valide sont obligatoires.",
+        message: "Informations de l'animal invalides.",
       });
       return;
     }
@@ -140,6 +158,7 @@ export async function putAnimal(
       origine: origine ?? null,
       statut: statut.trim(),
       description_individuelle: description_individuelle ?? null,
+      visible_visiteurs: visible_visiteurs === true || visible_visiteurs === 1 ? 1 : 0,
       id_espece: Number(id_espece),
     };
 
@@ -168,6 +187,7 @@ export async function putAnimal(
 }
 
 // DELETE : supprimer un animal
+
 export async function deleteAnimalController(
   req: Request,
   res: Response
@@ -206,3 +226,4 @@ export async function deleteAnimalController(
     });
   }
 }
+

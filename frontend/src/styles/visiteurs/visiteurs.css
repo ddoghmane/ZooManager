@@ -1,0 +1,112 @@
+/* =========================================
+   ZOOMANAGER — ESPACE VISITEURS
+   Identité visuelle commune
+========================================= */
+
+.visiteurs {
+  --nature-forest: #173c2e;
+  --nature-deep: #102b21;
+  --nature-leaf: #668b57;
+  --nature-gold: #c5a66a;
+  --nature-cream: #f7f5ed;
+  --nature-text: #26372d;
+
+  min-height: 100vh;
+  background: var(--nature-cream);
+  color: var(--nature-text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.visiteurs * {
+  box-sizing: border-box;
+}
+
+.visiteurs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.visiteurs button {
+  font: inherit;
+}
+
+.visiteurs img {
+  display: block;
+  max-width: 100%;
+}
+
+.visiteurs-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.visiteurs-section {
+  padding: 90px 0;
+}
+
+.visiteurs-eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--nature-leaf);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.visiteurs-title {
+  margin: 0 0 20px;
+  color: var(--nature-forest);
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.visiteurs-description {
+  max-width: 680px;
+  color: #68756b;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.visiteurs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 25px;
+  border: 1px solid var(--nature-forest);
+  border-radius: 4px;
+  background: var(--nature-forest);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.visiteurs-button:hover {
+  background: var(--nature-deep);
+  transform: translateY(-2px);
+}
+
+.visiteurs-button-outline {
+  background: transparent;
+  color: var(--nature-forest);
+}
+
+.visiteurs-button-outline:hover {
+  background: var(--nature-forest);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .visiteurs-container {
+    width: min(100% - 32px, 600px);
+  }
+
+  .visiteurs-section {
+    padding: 60px 0;
+  }
+}
