@@ -136,3 +136,33 @@ export async function getEspecesPubliques(): Promise<EspecePublique[]> {
 
   return rows;
 }
+export async function getEspecePubliqueParId(
+  id: number
+): Promise<EspecePublique | null> {
+  const [rows] = await database.execute<EspecePublique[]>(
+    `SELECT
+      e.id_espece,
+      e.nom_commun,
+      e.nom_scientifique,
+      e.famille,
+      e.statut_conservation,
+      e.description_espece,
+      f.alimentation,
+      f.habitat_naturel,
+      f.repartition_geographique,
+      f.description_physique,
+      f.comportement,
+      f.reproduction,
+      f.menaces,
+      f.anecdotes
+    FROM espece e
+    INNER JOIN fiche_pedagogique_espece f
+      ON e.id_espece = f.id_espece
+    WHERE e.id_espece = ?
+      AND f.statut_public = 'publie'
+    LIMIT 1`,
+    [id]
+  );
+
+  return rows[0] ?? null;
+}

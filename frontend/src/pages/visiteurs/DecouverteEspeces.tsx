@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import api from "../../services/api";
+
 import "../../styles/visiteurs/visiteurs.css";
 import "../../styles/visiteurs/especes.css";
 
@@ -31,9 +33,34 @@ interface AnimalPublic {
   nom_scientifique: string;
 }
 
+// Photo individuelle de chaque pensionnaire
+function obtenirPhotoAnimal(animal: AnimalPublic): string {
+  return `/images/animaux/${animal.id_animal}-${animal.nom.toLowerCase()}.jpg`;
+}
+
+// Photo représentative de chaque espèce.
+// Ces images ne rendent pas les animaux correspondants publics.
+const PHOTOS_ESPECES: Record<number, string> = {
+  1: "/images/animaux/1-simba.jpg",
+  3: "/images/animaux/5-kibo.jpg",
+  4: "/images/animaux/7-dumbo.jpg",
+  5: "/images/animaux/8-bella.jpg",
+  6: "/images/animaux/9-raja.jpg",
+  7: "/images/animaux/11-miko.jpg",
+  8: "/images/animaux/14-asha.jpg",
+  9: "/images/animaux/16-luna.jpg",
+  10: "/images/animaux/17-bako.jpg",
+  11: "/images/animaux/19-borneo.jpg",
+  12: "/images/animaux/22-kesi.jpg",
+  13: "/images/animaux/24-alba.jpg",
+  14: "/images/animaux/26-coral.jpg",
+  15: "/images/animaux/27-atlas.jpg",
+};
+
 export default function DecouverteEspeces() {
   const [especes, setEspeces] = useState<EspecePublique[]>([]);
   const [animaux, setAnimaux] = useState<AnimalPublic[]>([]);
+
   const [recherche, setRecherche] = useState("");
 
   const [chargementEspeces, setChargementEspeces] = useState(true);
@@ -103,20 +130,26 @@ export default function DecouverteEspeces() {
 
   const terme = recherche.toLocaleLowerCase("fr");
 
+  // Recherche parmi les animaux autorisés à être visibles
   const animauxFiltres = animaux.filter((animal) =>
     [
       animal.nom,
       animal.nom_commun,
       animal.nom_scientifique,
-    ].some((valeur) => valeur.toLocaleLowerCase("fr").includes(terme))
+    ].some((valeur) =>
+      valeur.toLocaleLowerCase("fr").includes(terme)
+    )
   );
 
+  // Recherche parmi les espèces publiées
   const especesFiltrees = especes.filter((espece) =>
     [
       espece.nom_commun,
       espece.nom_scientifique,
       espece.famille ?? "",
-    ].some((valeur) => valeur.toLocaleLowerCase("fr").includes(terme))
+    ].some((valeur) =>
+      valeur.toLocaleLowerCase("fr").includes(terme)
+    )
   );
 
   return (
@@ -146,12 +179,14 @@ export default function DecouverteEspeces() {
           />
         </div>
 
+        {/* Pensionnaires du zoo */}
         <section>
           <div className="especes-outils">
             <div>
               <span className="visiteurs-eyebrow">
                 Les habitants du zoo
               </span>
+
               <h2>Nos pensionnaires</h2>
             </div>
 
@@ -179,6 +214,7 @@ export default function DecouverteEspeces() {
             animaux.length === 0 && (
               <div className="especes-etat">
                 <h2>Nos pensionnaires arrivent bientôt...</h2>
+
                 <p>
                   Les animaux autorisés par l'équipe du zoo
                   apparaîtront ici.
@@ -204,11 +240,13 @@ export default function DecouverteEspeces() {
                     className="espece-carte"
                     key={animal.id_animal}
                   >
-                    <div
-                      className="espece-carte-image"
-                      aria-hidden="true"
-                    >
-                      ✧
+                    <div className="espece-carte-visuel">
+                      <img
+                        className="espece-carte-image"
+                        src={obtenirPhotoAnimal(animal)}
+                        alt={`${animal.nom}, ${animal.nom_commun}`}
+                        loading="lazy"
+                      />
                     </div>
 
                     <div className="espece-carte-contenu">
@@ -229,10 +267,10 @@ export default function DecouverteEspeces() {
                       )}
 
                       <Link
-                        to={`/visiteurs/especes/${animal.id_espece}`}
+                        to={`/visiteurs/especes/${animal.id_espece}?animal=${encodeURIComponent(animal.nom)}`}
                         className="espece-lien"
                       >
-                        Découvrir son espèce →
+                        Découvrir {animal.nom} et son espèce →
                       </Link>
                     </div>
                   </article>
@@ -241,12 +279,14 @@ export default function DecouverteEspeces() {
             )}
         </section>
 
+        {/* Catalogue pédagogique des espèces */}
         <section>
           <div className="especes-outils">
             <div>
               <span className="visiteurs-eyebrow">
                 Comprendre la biodiversité
               </span>
+
               <h2>Découvrez nos espèces</h2>
             </div>
 
@@ -274,6 +314,7 @@ export default function DecouverteEspeces() {
             especes.length === 0 && (
               <div className="especes-etat">
                 <h2>Les découvertes se préparent...</h2>
+
                 <p>
                   Nos fiches pédagogiques sont en cours de vérification.
                   Elles apparaîtront ici dès leur publication par
@@ -295,52 +336,61 @@ export default function DecouverteEspeces() {
             !erreurEspeces &&
             especesFiltrees.length > 0 && (
               <div className="especes-grille">
-                {especesFiltrees.map((espece) => (
-                  <article
-                    className="espece-carte"
-                    key={espece.id_espece}
-                  >
-                    <div
-                      className="espece-carte-image"
-                      aria-hidden="true"
+                {especesFiltrees.map((espece) => {
+                  const photoEspece =
+                    PHOTOS_ESPECES[espece.id_espece];
+
+                  return (
+                    <article
+                      className="espece-carte"
+                      key={espece.id_espece}
                     >
-                      ✧
-                    </div>
+                      <div className="espece-carte-visuel">
+                        {photoEspece && (
+                          <img
+                            className="espece-carte-image"
+                            src={photoEspece}
+                            alt={espece.nom_commun}
+                            loading="lazy"
+                          />
+                        )}
+                      </div>
 
-                    <div className="espece-carte-contenu">
-                      {espece.famille && (
-                        <span className="espece-carte-famille">
-                          {espece.famille}
-                        </span>
-                      )}
+                      <div className="espece-carte-contenu">
+                        {espece.famille && (
+                          <span className="espece-carte-famille">
+                            {espece.famille}
+                          </span>
+                        )}
 
-                      <h2>{espece.nom_commun}</h2>
+                        <h2>{espece.nom_commun}</h2>
 
-                      <p className="espece-scientifique">
-                        {espece.nom_scientifique}
-                      </p>
-
-                      {espece.description_espece && (
-                        <p className="espece-description">
-                          {espece.description_espece}
+                        <p className="espece-scientifique">
+                          {espece.nom_scientifique}
                         </p>
-                      )}
 
-                      {espece.statut_conservation && (
-                        <span className="espece-statut">
-                          {espece.statut_conservation}
-                        </span>
-                      )}
+                        {espece.description_espece && (
+                          <p className="espece-description">
+                            {espece.description_espece}
+                          </p>
+                        )}
 
-                      <Link
-                        to={`/visiteurs/especes/${espece.id_espece}`}
-                        className="espece-lien"
-                      >
-                        Découvrir cette espèce →
-                      </Link>
-                    </div>
-                  </article>
-                ))}
+                        {espece.statut_conservation && (
+                          <span className="espece-statut">
+                            {espece.statut_conservation}
+                          </span>
+                        )}
+
+                        <Link
+                          to={`/visiteurs/especes/${espece.id_espece}`}
+                          className="espece-lien"
+                        >
+                          Découvrir cette espèce →
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             )}
         </section>

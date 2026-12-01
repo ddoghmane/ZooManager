@@ -1,4 +1,6 @@
 
+
+import FichePedagogique from "./pages/visiteurs/FichePedagogique";
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
@@ -41,17 +43,21 @@ export default function App() {
             </Route>
           </Route>
 
-          {/* Espace visiteurs public */}
-          <Route
-            path="/visiteurs"
-            element={<AccueilVisiteurs />}
-          />
+{/* Espace visiteurs public */}
+<Route
+  path="/visiteurs"
+  element={<AccueilVisiteurs />}
+/>
 
-          <Route
-            path="/visiteurs/especes"
-            element={<DecouverteEspeces />}
-          />
-        </Routes>
+<Route
+  path="/visiteurs/especes"
+  element={<DecouverteEspeces />}
+/>
+
+<Route
+  path="/visiteurs/especes/:id"
+  element={<FichePedagogique />}
+/>        </Routes>
       </BrowserRouter>
     </AuthProvider>
   );

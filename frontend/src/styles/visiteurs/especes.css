@@ -1,3 +1,4 @@
+
 /* CATALOGUE DES ESPECES */
 
 .visiteurs-especes {
@@ -80,14 +81,26 @@
   box-shadow: 0 12px 30px #173c2e15;
 }
 
-.espece-carte-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 190px;
+/* Cadre photographique */
+.espece-carte-visuel {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
   background: #e8eee6;
-  color: #668b57;
-  font-size: 48px;
+}
+
+/* Photographie de l'animal */
+.espece-carte-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .4s ease;
+}
+
+.espece-carte:hover .espece-carte-image {
+  transform: scale(1.05);
 }
 
 .espece-carte-contenu {
@@ -177,4 +190,395 @@
   .especes-recherche {
     width: 100%;
   }
+
+  .espece-carte-visuel {
+    height: 220px;
+  }
 }
+
+
+/* ==========================================
+   FICHES PEDAGOGIQUES - GUIDE NATURALISTE
+========================================== */
+
+.fiche-pedagogique {
+  background: #f7f6f0;
+  color: #293b30;
+}
+
+/* Bandeau principal */
+
+.fiche-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 85px 24px 65px;
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff12, transparent 30%),
+    radial-gradient(circle at 85% 80%, #a9bd8b20, transparent 28%),
+    #173c2e;
+  color: #fff;
+  text-align: center;
+}
+
+.fiche-hero-decoration {
+  margin-bottom: 15px;
+  color: #c2d5a5;
+  font-size: 30px;
+}
+
+.fiche-surtitre {
+  margin: 0 0 18px;
+  color: #c5d5b9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.fiche-animal-nom {
+  margin: 0 0 12px;
+  color: #e2eadb;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.fiche-titre-principal {
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 6vw, 66px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.fiche-nom-scientifique {
+  margin: 17px 0 25px;
+  color: #d3dfcb;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.5vw, 22px);
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.fiche-infos-rapides {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.fiche-info-badge {
+  padding: 10px 17px;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  background: #ffffff12;
+  color: #edf2e9;
+  font-size: 13px;
+}
+
+.fiche-info-badge strong {
+  color: #fff;
+}
+
+.fiche-info-statut {
+  background: #c4d6a51c;
+  border-color: #c4d6a550;
+}
+
+.fiche-separateur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 230px;
+  margin: 38px auto 0;
+  color: #c5d5a5;
+  font-size: 17px;
+}
+
+.fiche-separateur::before,
+.fiche-separateur::after {
+  width: 75px;
+  height: 1px;
+  background: #ffffff40;
+  content: "";
+}
+
+/* Corps de la fiche */
+
+.fiche-corps {
+  max-width: 1100px;
+  margin: 55px auto;
+}
+
+.fiche-retour {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #52734d;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.fiche-retour:hover {
+  color: #173c2e;
+}
+
+.fiche-bloc {
+  margin-bottom: 35px;
+  padding: 35px 40px;
+  border: 1px solid #e4e8dc;
+  border-left: 5px solid #789565;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 5px 20px #173c2e08;
+}
+
+.fiche-petit-titre {
+  margin: 0 0 12px;
+  color: #799267;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.fiche-introduction h2 {
+  margin: 0 0 18px;
+  color: #173c2e;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.fiche-introduction > p:last-child {
+  margin: 0;
+  color: #59685d;
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+/* Grille des rubriques */
+
+.fiche-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.fiche-carte {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 27px 28px;
+  border: 1px solid #e5e9df;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 18px #173c2e08;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.fiche-carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #173c2e12;
+}
+
+.fiche-carte::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #8da77a;
+  content: "";
+}
+
+.fiche-carte-2::before {
+  background: #a5a66c;
+}
+
+.fiche-carte-3::before {
+  background: #668d72;
+}
+
+.fiche-carte-4::before {
+  background: #7899a0;
+}
+
+.fiche-carte-5::before {
+  background: #a58b65;
+}
+
+.fiche-carte-6::before {
+  background: #b49b79;
+}
+
+.fiche-carte-7::before {
+  background: #a77b68;
+}
+
+.fiche-carte-8::before {
+  background: #b4a05f;
+}
+
+.fiche-section-entete {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+.fiche-section-icone {
+  display: flex;
+  flex: 0 0 43px;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #edf2e8;
+  font-size: 21px;
+}
+
+.fiche-section-entete h2 {
+  margin: 0;
+  color: #244532;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.fiche-carte > p {
+  margin: 0;
+  color: #59675d;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Conclusion */
+
+.fiche-fin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 55px auto 35px;
+  color: #789267;
+  text-align: center;
+}
+
+.fiche-fin span {
+  color: #a8b98f;
+  font-size: 19px;
+}
+
+.fiche-fin p {
+  margin: 0;
+  color: #426047;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.fiche-retour-bas {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.fiche-bouton-retour {
+  display: inline-block;
+  padding: 15px 25px;
+  border: 1px solid #315c42;
+  border-radius: 5px;
+  background: #315c42;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.fiche-bouton-retour:hover {
+  transform: translateY(-2px);
+  background: #173c2e;
+}
+
+/* Tablettes */
+
+@media (max-width: 800px) {
+  .fiche-corps {
+    margin-top: 40px;
+  }
+
+  .fiche-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .fiche-bloc {
+    padding: 28px;
+  }
+}
+
+/* Mobiles */
+
+@media (max-width: 600px) {
+  .fiche-hero {
+    padding: 65px 20px 50px;
+  }
+
+  .fiche-surtitre {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .fiche-infos-rapides {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fiche-info-badge {
+    max-width: 100%;
+  }
+
+  .fiche-corps {
+    width: calc(100% - 28px);
+    margin: 30px auto;
+  }
+
+  .fiche-bloc {
+    padding: 24px 20px;
+  }
+
+  .fiche-introduction h2 {
+    font-size: 24px;
+  }
+
+  .fiche-carte {
+    padding: 24px 20px;
+  }
+
+  .fiche-section-entete h2 {
+    font-size: 19px;
+  }
+
+  .fiche-carte > p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .fiche-fin {
+    gap: 9px;
+    margin-top: 40px;
+  }
+
+  .fiche-fin p {
+    font-size: 16px;
+  }
+}
+
