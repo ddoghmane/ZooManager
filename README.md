@@ -1,8 +1,10 @@
 # 🦁 ZooManager
 
-**Application de gestion zoologique et de suivi environnemental**
+**Logiciel professionnel de gestion zoologique, de suivi environnemental et de découverte pédagogique.**
 
-ZooManager est une application web destinée à faciliter la gestion des animaux d'un zoo, le suivi de leurs comportements, la gestion de leurs habitats et la surveillance des conditions environnementales.
+ZooManager est une application web conçue pour accompagner la gestion quotidienne d'un parc zoologique. Elle permet de centraliser les informations sur les espèces, les animaux, leurs habitats, leurs comportements et les conditions environnementales.
+
+Le projet possède également un espace dédié aux visiteurs, avec des fiches pédagogiques illustrées, des informations sur la biodiversité et des contenus destinés à sensibiliser le public à la protection des animaux.
 
 ---
 
@@ -10,67 +12,125 @@ ZooManager est une application web destinée à faciliter la gestion des animaux
 
 ### Tableau de bord
 
-![Interface ZooManager](docs/captures/dashboard.png)
+![Tableau de bord ZooManager](docs/captures/dashboard.png)
 
-### Modèle conceptuel des données (MCD)
+### Conception et modélisation de la base de données
+
+**Modèle conceptuel des données (MCD)**
 
 ![MCD ZooManager](docs/captures/MCD.png)
 
-### Modèle logique des données (MLD)
+**Modèle logique des données (MLD)**
 
-![MLD ZooManager - Partie 1](docs/captures/mld.png)
+![MLD ZooManager](docs/captures/mld.png)
 
-![MLD ZooManager - Partie 2](docs/captures/mld-detail.png)
+![Détail du MLD](docs/captures/mld-detail.png)
 
-### Dictionnaire de données
+**Dictionnaire de données**
 
-![Dictionnaire de données - Partie 1](docs/captures/dictionnaire-1.png)
+![Dictionnaire - Partie 1](docs/captures/dictionnaire-1.png)
 
-![Dictionnaire de données - Partie 2](docs/captures/dictionnaire-2.png)
+![Dictionnaire - Partie 2](docs/captures/dictionnaire-2.png)
 
-![Dictionnaire de données - Partie 3](docs/captures/dictionnaire-3.png)
+![Dictionnaire - Partie 3](docs/captures/dictionnaire-3.png)
 
 ---
 
-## 🎯 Présentation générale
+## 🎯 Présentation du projet
 
-ZooManager permet de centraliser les informations relatives aux animaux et à leur environnement.
+ZooManager s'articule autour de deux espaces complémentaires.
 
-L'application s'organise autour de huit modules :
+### 1. Espace professionnel — Gestion du zoo
 
-| Module | Description |
+Cet espace permet aux responsables et aux équipes du parc de gérer les informations nécessaires au suivi des animaux et de leur environnement.
+
+| Module | Fonctionnalités |
 |---|---|
 | Espèces | Gestion des espèces animales |
-| Animaux | Gestion des animaux du zoo |
-| Facteurs environnementaux | Gestion des facteurs influençant les habitats |
-| Comportements | Gestion du référentiel des comportements |
-| Observations | Suivi des comportements des animaux |
+| Animaux | Gestion des animaux et de leurs informations |
 | Habitats | Gestion des espaces de vie |
-| Mesures environnementales | Enregistrement des mesures des habitats |
-| Affectations | Historique des affectations des animaux aux habitats |
+| Affectations | Suivi des affectations des animaux aux habitats |
+| Comportements | Gestion du référentiel des comportements |
+| Observations | Suivi des comportements observés |
+| Facteurs environnementaux | Gestion des facteurs influençant les habitats |
+| Mesures environnementales | Enregistrement et suivi des mesures |
+
+L'objectif est de proposer un outil cohérent pour centraliser les informations et faciliter le suivi quotidien du parc zoologique.
+
+### 2. Espace visiteurs — Découverte et pédagogie
+
+ZooManager propose également un espace accessible au public, conçu pour rendre la découverte des animaux plus agréable et instructive.
+
+Il comprend notamment :
+
+- La découverte des différentes espèces animales.
+- Des fiches pédagogiques illustrées.
+- Des photographies permettant d'observer les animaux dans différentes positions et situations.
+- Des informations sur leur alimentation, leur habitat et leur comportement.
+- Des anecdotes et des contenus éducatifs.
+- Des activités de découverte autour de la nature et de la biodiversité.
+- Des contenus de sensibilisation aux espèces menacées et à leur protection.
+
+La séparation entre les deux espaces permet de distinguer les informations professionnelles de gestion des contenus destinés aux visiteurs.
+
+---
+
+## 🐾 Galerie photographique
+
+Le projet intègre 26 photographies d'animaux, utilisées pour enrichir visuellement l'espace visiteurs.
+
+Quelques exemples :
+
+| Lion — Simba | Girafe — Kibo |
+|---|---|
+| ![Simba](frontend/public/images/animaux/1-simba.jpg) | ![Kibo](frontend/public/images/animaux/5-kibo.jpg) |
+
+| Éléphant — Dumbo | Zèbre — Bella |
+|---|---|
+| ![Dumbo](frontend/public/images/animaux/7-dumbo.jpg) | ![Bella](frontend/public/images/animaux/8-bella.jpg) |
+
+| Panda roux — Miko | Manchot royal — Alba |
+|---|---|
+| ![Miko](frontend/public/images/animaux/11-miko.jpg) | ![Alba](frontend/public/images/animaux/24-alba.jpg) |
+
+Les photographies permettent de donner une identité visuelle aux animaux et de rendre les fiches pédagogiques plus vivantes.
+
+### Sources et licences des photographies
+
+Les photographies proviennent de **Wikimedia Commons**.
+
+Les licences varient selon les images : CC BY-SA 4.0, CC BY 2.0, CC0, domaine public et GFDL 1.2.
+
+Les informations relatives aux auteurs, aux sources originales et aux licences sont regroupées dans :
+
+[`frontend/public/images/animaux/credits-photos.json`](frontend/public/images/animaux/credits-photos.json)
+
+Les conditions de réutilisation propres à chaque photographie doivent être respectées.
 
 ---
 
 ## 🗄️ Base de données
 
-La base de données relationnelle comprend huit tables principales :
+La base de données relationnelle repose notamment sur huit tables principales :
 
-1. ESPECE
-2. ANIMAL
-3. FACTEUR_ENVIRONNEMENTAL
-4. COMPORTEMENT
-5. OBSERVATION_COMPORTEMENT
-6. HABITAT
-7. MESURE_ENVIRONNEMENTALE
-8. AFFECTATION_HABITAT
+1. `ESPECE`
+2. `ANIMAL`
+3. `FACTEUR_ENVIRONNEMENTAL`
+4. `COMPORTEMENT`
+5. `OBSERVATION_COMPORTEMENT`
+6. `HABITAT`
+7. `MESURE_ENVIRONNEMENTALE`
+8. `AFFECTATION_HABITAT`
 
 La conception repose sur des clés primaires, des clés étrangères et des relations entre les différentes entités.
 
-La table AFFECTATION_HABITAT permet notamment de conserver l'historique des affectations successives des animaux aux habitats.
+La table `AFFECTATION_HABITAT` permet notamment de conserver l'historique des affectations successives des animaux aux habitats.
+
+Des données pédagogiques complémentaires permettent de gérer les informations destinées à l'espace visiteurs, indépendamment des données professionnelles de gestion.
 
 ### Documentation
 
-- [Dictionnaire de données](docs/dictionnaire-donnees.md)
+- [Dictionnaire des données](docs/dictionnaire-donnees.md)
 - [Modèles et captures](docs/captures/)
 
 ---
@@ -78,6 +138,7 @@ La table AFFECTATION_HABITAT permet notamment de conserver l'historique des affe
 ## 🛠️ Technologies utilisées
 
 ### Frontend
+
 - React
 - TypeScript
 - Vite
@@ -86,18 +147,21 @@ La table AFFECTATION_HABITAT permet notamment de conserver l'historique des affe
 - Lucide React
 
 ### Backend
+
 - Node.js
 - Express
 - TypeScript
 - API REST
 
 ### Base de données et environnement
+
 - MySQL 8.4
+- Redis 7
 - Docker
 - Docker Compose
-- Redis (prévu pour le cache)
 
 ### Outils
+
 - Git
 - GitHub
 - Terminal macOS
@@ -108,13 +172,23 @@ La table AFFECTATION_HABITAT permet notamment de conserver l'historique des affe
 
 ```text
 ZooManager/
+│
 ├── frontend/
+│   ├── public/
+│   │   └── images/
+│   │       └── animaux/
+│   │           ├── credits-photos.json
+│   │           └── photographies des animaux
+│   │
 │   └── src/
 │       ├── components/
 │       ├── pages/
+│       │   └── visiteurs/
 │       ├── services/
 │       ├── hooks/
+│       ├── styles/
 │       └── types/
+│
 ├── backend/
 │   └── src/
 │       ├── config/
@@ -123,11 +197,17 @@ ZooManager/
 │       ├── models/
 │       ├── routes/
 │       └── services/
+│
 ├── database/
 │   └── schema.sql
+│
 ├── docs/
 │   ├── captures/
 │   └── dictionnaire-donnees.md
+│
+├── scripts/
+│   └── telecharger-photos-animaux.mjs
+│
 ├── backups/
 ├── docker-compose.yml
 ├── .env.example
@@ -155,13 +235,15 @@ Compléter les variables nécessaires dans le fichier `.env`.
 
 Ne jamais publier ce fichier sur GitHub.
 
-### 3. Démarrer Docker
+### 3. Démarrer les services Docker
 
 ```bash
 docker compose up -d
 ```
 
 ### 4. Installer et lancer le backend
+
+Dans un premier terminal :
 
 ```bash
 cd backend
@@ -171,47 +253,54 @@ npm run dev
 
 ### 5. Installer et lancer le frontend
 
-Dans un deuxième terminal :
+Dans un deuxième terminal, depuis la racine du projet :
 
 ```bash
-cd ~/Desktop/ZooManager/frontend
+cd frontend
 npm install
 npm run dev
 ```
 
-Application frontend : http://localhost:5173
+### Accès à l'application
 
-API backend : http://localhost:3000
+- Frontend : http://localhost:5173
+- API backend : http://localhost:3000
 
 ---
 
 ## 🔌 API REST
 
+L'application utilise une API REST pour communiquer entre le frontend et le backend.
+
 | Ressource | Route |
 |---|---|
 | Espèces | `/api/especes` |
 | Animaux | `/api/animaux` |
-| Facteurs | `/api/facteurs` |
+| Facteurs environnementaux | `/api/facteurs` |
 | Comportements | `/api/comportements` |
 | Observations | `/api/observations` |
 | Habitats | `/api/habitats` |
 | Mesures | `/api/mesures` |
 | Affectations | `/api/affectations` |
+| Espèces publiques | `/api/public/especes` |
+| Animaux publics | `/api/public/animaux` |
 
-Les opérations CRUD permettent de créer, consulter, modifier et supprimer les données.
+Les routes publiques sont destinées à fournir les informations nécessaires à l'espace visiteurs, sans exposer les données internes de gestion.
 
 ---
 
 ## 📈 Perspectives d'évolution
 
-Les prochaines évolutions pourront notamment porter sur :
+Plusieurs pistes pourront enrichir le projet :
 
-- La gestion des régimes alimentaires quotidiens.
-- La gestion des ingrédients et de leur composition nutritionnelle.
-- Le suivi des besoins nutritionnels par espèce.
-- Le calcul des coûts alimentaires et des soins journaliers.
-- Le développement de statistiques et de tableaux de bord.
-- L'amélioration du suivi des animaux et de leur environnement.
+- Gestion détaillée des régimes alimentaires quotidiens.
+- Gestion des ingrédients et de leur composition nutritionnelle.
+- Suivi des besoins nutritionnels par espèce.
+- Calcul des coûts alimentaires et des soins journaliers.
+- Développement de statistiques et de tableaux de bord.
+- Enrichissement des parcours pédagogiques.
+- Développement de fonctionnalités interactives pour les visiteurs.
+- Intégration de QR codes pour accéder aux fiches des animaux depuis le parc.
 
 ---
 
@@ -225,10 +314,10 @@ L'énoncé initial portait principalement sur l'alimentation et les soins :
 
 - Chaque animal possède un régime alimentaire qui peut varier d'un jour à l'autre.
 - Un régime est constitué d'un mélange d'ingrédients, chacun en quantité déterminée.
-- Chaque animal possède, selon son espèce, des besoins nutritionnels minimaux et maximaux (calcium, protéines, etc.), exprimés en mg par unité de poids de l'animal.
-- Chaque ingrédient possède une teneur connue en nutriments, exprimée en mg par kg d'ingrédient.
+- Chaque animal possède, selon son espèce, des besoins nutritionnels minimaux et maximaux (calcium, protéines, etc.).
+- Chaque ingrédient possède une teneur connue en nutriments.
 - Chaque ingrédient possède un coût unitaire.
-- Les soins nécessaires à chaque animal sont évalués en francs par jour et peuvent varier d'un jour à l'autre.
+- Les soins nécessaires à chaque animal sont évalués par jour et peuvent varier.
 
 Cet exercice constituait le point de départ de la réflexion sur les entités, les associations, les relations entre les données et la conception d'une base de données relationnelle.
 
@@ -244,6 +333,7 @@ Cette exploration m'a conduit à élargir le sujet vers une application de gesti
 - L'historique des affectations des animaux.
 - Le suivi des facteurs environnementaux.
 - L'enregistrement des mesures environnementales.
+- La création d'un espace pédagogique destiné aux visiteurs.
 
 L'intelligence artificielle a été utilisée comme un outil d'accompagnement pour approfondir les idées, explorer des possibilités, réfléchir à l'architecture et progresser dans le développement.
 
@@ -263,4 +353,4 @@ ZooManager est donc parti d'un exercice de modélisation pour évoluer progressi
 
 ---
 
-**ZooManager — Gestion zoologique et suivi environnemental.**
+**ZooManager — Un outil de gestion pour les équipes zoologiques et de découverte pour les visiteurs.**
