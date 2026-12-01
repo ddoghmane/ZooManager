@@ -1,8 +1,19 @@
 import "./Connexion.css";
+
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
-import { LockKeyhole, Mail, Eye, EyeOff, Leaf } from "lucide-react";
+
+import {
+  LockKeyhole,
+  Mail,
+  Eye,
+  EyeOff,
+  Leaf,
+  PawPrint,
+  ArrowRight,
+} from "lucide-react";
+
 import { useAuth } from "../../contexts/AuthContext";
 
 export default function Connexion() {
@@ -118,6 +129,26 @@ export default function Connexion() {
             {chargement ? "Connexion en cours..." : "Se connecter"}
           </button>
         </form>
+
+        <div className="connexion-visiteurs">
+          <div className="connexion-visiteurs-icone">
+            <PawPrint size={22} />
+          </div>
+
+          <div className="connexion-visiteurs-texte">
+            <strong>Vous êtes visiteur ?</strong>
+            <span>Partez à la découverte de notre zoo et de ses animaux.</span>
+          </div>
+
+          <Link
+            to="/visiteurs"
+            className="connexion-visiteurs-lien"
+            aria-label="Découvrir le zoo, espace visiteurs"
+          >
+            Découvrir le zoo
+            <ArrowRight size={17} />
+          </Link>
+        </div>
 
         <div className="connexion-pied">
           <LockKeyhole size={14} />

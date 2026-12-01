@@ -230,6 +230,235 @@
   line-height: 1.8;
 }
 
+/* =========================================
+   PAGE BIODIVERSITÉ
+========================================= */
+
+.biodiversite-page {
+  background: #f7f7f1;
+}
+
+.biodiversite-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 570px;
+  padding: 80px 8%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(10, 30, 21, .88), rgba(10, 30, 21, .2)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85")
+    center / cover no-repeat;
+}
+
+.biodiversite-hero-content {
+  max-width: 720px;
+}
+
+.biodiversite-hero h1 {
+  margin: 20px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.biodiversite-hero h1 em {
+  color: #d7c18e;
+}
+
+.biodiversite-hero p {
+  max-width: 590px;
+  margin-bottom: 30px;
+  color: rgba(255,255,255,.86);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.biodiversite-intro,
+.biodiversite-section-heading {
+  max-width: 850px;
+  margin: auto;
+  padding: 90px 24px;
+  text-align: center;
+}
+
+.biodiversite-intro .visiteurs-description {
+  margin: 20px auto 0;
+}
+
+.biodiversite-dodo {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 65px;
+  align-items: center;
+  padding: 90px max(6%, calc((100% - 1200px) / 2));
+  background: #e9ede4;
+}
+
+.biodiversite-dodo-image img {
+  display: block;
+  width: 100%;
+  max-height: 570px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.biodiversite-dodo-image span {
+  display: block;
+  margin-top: 12px;
+  color: #68756b;
+  font-size: 12px;
+  text-align: center;
+}
+
+.biodiversite-dodo-content h2,
+.biodiversite-consequences h2 {
+  margin: 18px 0;
+  color: #173c2e;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.biodiversite-dodo-content p,
+.biodiversite-consequences p {
+  color: #5e6b60;
+  line-height: 1.9;
+}
+
+.biodiversite-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 25px;
+  padding: 20px;
+  background: white;
+  border-left: 4px solid #a38a55;
+  border-radius: 4px;
+  color: #526052;
+  line-height: 1.7;
+}
+
+.biodiversite-fact strong {
+  color: #315d3b;
+}
+
+.biodiversite-liens {
+  padding-bottom: 95px;
+}
+
+.biodiversite-section-heading {
+  padding-bottom: 45px;
+}
+
+.biodiversite-liens-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  width: min(1200px, calc(100% - 48px));
+  margin: auto;
+}
+
+.biodiversite-liens-grid article {
+  padding: 30px 24px;
+  background: white;
+  border: 1px solid #e6e9df;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(30, 55, 35, .05);
+}
+
+.biodiversite-lien-icon {
+  margin-bottom: 20px;
+  font-size: 38px;
+}
+
+.biodiversite-liens-grid h3 {
+  color: #315d3b;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.biodiversite-liens-grid p {
+  color: #68756b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.biodiversite-consequences {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 90px max(6%, calc((100% - 1200px) / 2));
+  background: #eef0e8;
+}
+
+.biodiversite-consequences img {
+  width: 100%;
+  min-height: 350px;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.biodiversite-reflexion {
+  padding: 100px 24px;
+  background: #173c2e;
+  color: white;
+  text-align: center;
+}
+
+.biodiversite-reflexion h2 {
+  max-width: 850px;
+  margin: 22px auto;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.biodiversite-reflexion > p:not(.biodiversite-citation) {
+  max-width: 760px;
+  margin: 20px auto;
+  color: rgba(255,255,255,.8);
+  line-height: 1.9;
+}
+
+.biodiversite-citation {
+  max-width: 700px;
+  margin: 45px auto 0;
+  color: #d7c18e;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.biodiversite-cta {
+  padding: 85px 24px;
+  background: #e6e5d9;
+  text-align: center;
+}
+
+.biodiversite-cta h2 {
+  color: #173c2e;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 400;
+}
+
+.biodiversite-cta p {
+  max-width: 650px;
+  margin: 20px auto 30px;
+  color: #68756b;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 850px) {
   .visiteurs-univers-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -241,6 +470,16 @@
 
   .visiteurs-philosophie-image {
     min-height: 300px;
+  }
+
+  .biodiversite-dodo,
+  .biodiversite-consequences {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .biodiversite-liens-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -266,5 +505,19 @@
   .visiteurs-hero-actions {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .biodiversite-hero {
+    min-height: 520px;
+    padding: 60px 24px;
+  }
+
+  .biodiversite-liens-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .biodiversite-dodo,
+  .biodiversite-consequences {
+    padding: 60px 24px;
   }
 }
